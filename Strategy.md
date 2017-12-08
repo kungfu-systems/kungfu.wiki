@@ -72,7 +72,7 @@ def on_pos(context, pos_handler, request_id, source, rcv_time):
         context.log_debug("[POS]on_pos: {}".format(pos_handler.dump()))
 ```
 
-##ticker行情函数
+## ticker行情函数
 
 本函数在策略订阅了行情，收到行情的时候被执行。
 
@@ -87,7 +87,7 @@ def on_tick(context, market_data, source, rcv_time):
                                      price=md.UpperLimitPrice, volume=1, direction=DIRECTION.Buy, offset=OFFSET.Open)
 ```
 
-##bar行情函数
+## bar行情函数
 
 本函数在策略订阅了行情和bar数据时，收到bar的时候被执行。
 
@@ -100,7 +100,7 @@ def on_bar(context, bars, min_interval, source, nano):
                          bars[key].Close, bars[key].Low, bars[key].High, bars[key].Volume))
 ```
 
-##下单回报函数
+## 下单回报函数
 
 本函数在下单以后，交易所发回下单回报的时候被执行，示例中只是将收到的信息打印出来了，用户可以根据自己的需求定义处理逻辑。
 
@@ -117,7 +117,7 @@ def on_rtn_order(context, rtn_order, order_id, source, rcv_time):
                      rtn_order.Direction, rtn_order.OffsetFlag, rtn_order.OrderStatus)")
 ```
 
-##成交回报函数
+## 成交回报函数
 
 本函数在下单以后，订单在交易所被撮合有成交的时候被执行，示例中只是将收到的信息打印出来了，用户可以根据自己的需求定义处理逻辑
 
@@ -133,7 +133,7 @@ def on_rtn_trade(context, rtn_trade, order_id, source, rcv_time):
                      order_id, rtn_trade.Price, rtn_trade.Volume, rtn_trade.Direction, rtn_trade.OffsetFlag))
 ```
 
-##除了以上函数外，还有：
+## 除了以上函数外，还有：
 
 on_error，错误被触发，比如订单不合法等情况的时候被执行
 
@@ -153,7 +153,7 @@ on_switch_day，在用户定义的换天时间点被执行，在交易需要连�
 
 具体使用方法可以使用wingchun help context查询
 
-##连接行情和交易
+## 连接行情和交易
 
 功夫系统支持多行情多交易连接，在初始化时需要使用context.add_md和context.add_td添加行情和交易。
 ```
@@ -161,7 +161,7 @@ context.add_md(source=SOURCE.CTP)
 context.add_td(source=SOURCE.CTP)
 ```
 
-##各种类型的下单函数和查询账户持仓
+## 各种类型的下单函数和查询账户持仓
 
 下单函数包括下限价单、市价单（交易所支持的情况下，本处只是举例），fak下单，fok下单。下单函数都会返回一个整型rid，在策略中唯一标识一个订单。在下单回报函数和成交回报函数中的order_id即该标识
 
@@ -182,7 +182,7 @@ context.cancel_order(source=SOURCE.CTP, order_id=rid)
 context.req_pos(source=SOURCE_INDEX)
 ```
 
-##策略持仓操作
+## 策略持仓操作
 
 策略持仓操作包含了获取策略持仓和设置策略持仓，使用了一个基础类为PosHandler，可以使用"wingchun help class"命令查看
 
