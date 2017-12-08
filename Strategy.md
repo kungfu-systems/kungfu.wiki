@@ -29,7 +29,7 @@
 wingchun help function
 ```
 
-##初始化函数initialize
+## 初始化函数initialize
 
 本函数会在策略运行之初被执行，推荐在其中完成行情柜台和交易柜台注册、订阅行情、添加回调函数、设置自定义变量等操作
 
@@ -49,7 +49,7 @@ def initialize(context):
     context.my_data = []
 ```
 
-##持仓返回函数
+## 持仓返回函数
 
 本函数会在策略注册交易以后被执行一次，这次request_id=-1，pos_handler为策略持仓（如果策略之前运行过，如策略首次运行，则pos_handler=None）
 之后在策略查询持仓获得账户持仓返回时会被调用  
