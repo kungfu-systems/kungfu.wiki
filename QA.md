@@ -5,12 +5,15 @@ A:建议首先通过结合帮助和py_demo目录下demo策略，熟悉策略框�
 #### Q:为什么py_demo里面的策略运行了但是什么输出也没有，感觉像是卡住了。
 
 A：py_demo里面的代码，除了band_demo_strategy.py是一个完整的策略之外，其他策略都是单项或者简单功能展示，而kungfu交易系统是多账户多策略系统，策略如果首次运行，需要set策略的持仓。demo中initial_pos_test正是演示的这个过程。所以按照如下顺序执行就没有问题了。
+```
+wingchun strategy -n test -p initial_pos_test.py
+wingchun strategy -n test -p order_cancel_test.py
+...
+```
 
 #### Q:为什么策略运行会报"RuntimeError: cannot register client: strategy_name "错误
 
 A:这是因为已经有一个同名策略在运行了。可以参考下面的如何关闭策略，先关闭同名策略，然后继续启动，或者换一个名字。
-功夫交易系统中启动策略是-n参数后面的名字是策略的唯一标识，同一时刻，不能有两个同名的策略，所以
-
 
 #### Q:为什么策略demo运行起来什么返回都没有？
 
